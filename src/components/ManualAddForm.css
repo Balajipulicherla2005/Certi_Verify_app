@@ -1,0 +1,27 @@
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 20px;
+}
+.modal-content {
+  background: white; border-radius: 12px;
+  padding: 32px; width: 100%; max-width: 520px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24px;
+}
+.modal-header h3 { margin: 0; font-size: 20px; color: #1a3a5c; }
+.modal-close {
+  background: none; border: none; font-size: 20px;
+  cursor: pointer; color: #888; padding: 4px;
+}
+.manual-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 13px; font-weight: 600; color: #333; }
+.optional { font-weight: 400; color: #888; }
+.form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+.alert-error { background: #fee; color: #c00; border: 1px solid #fcc; border-radius: 8px; padding: 10px 14px; font-size: 14px; }

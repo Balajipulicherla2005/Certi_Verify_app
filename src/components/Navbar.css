@@ -1,0 +1,21 @@
+.navbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 64px;
+  background: #1a3a5c; color: white;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  position: sticky; top: 0; z-index: 100;
+}
+.navbar-brand {
+  font-size: 22px; font-weight: 700; color: white;
+  text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.brand-icon { font-size: 20px; }
+.navbar-right { display: flex; align-items: center; gap: 12px; }
+.navbar-user { font-size: 14px; color: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 8px; }
+.role-badge {
+  font-size: 11px; padding: 2px 8px; border-radius: 20px;
+  font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.role-badge.admin { background: #c9a227; color: #fff; }
+.role-badge.user  { background: #2d9e6b; color: #fff; }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
