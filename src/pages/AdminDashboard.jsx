@@ -33,12 +33,20 @@ const AdminDashboard = () => {
   const loadStudents = useCallback(async () => {
     setLoading(true);
     try {
-      const [studRes, statsRes] = await Promise.all([
-        studentsAPI.getAll(1, 100, search),
-        studentsAPI.getStats(),
+      // const [studRes, statsRes] = await Promise.all([
+      //   studentsAPI.getAll(1, 100, search),
+      //   studentsAPI.getStats(),
+      // ]);
+      // setStudents(studRes.data.students);
+      // setStats(statsRes.data);
+    const [studRes, statsRes] = await Promise.all([
+      studentsAPI.getAll(),
+     studentsAPI.getStats(),
       ]);
-      setStudents(studRes.data.students);
-      setStats(statsRes.data);
+
+setStudents(studRes.students || []);
+setStats(statsRes || { total: 0, active: 0, revoked: 0 });
+
     } catch (err) {
       setError(err.message || 'Failed to load data');
     } finally {
@@ -68,7 +76,7 @@ const AdminDashboard = () => {
     setUploadResult(null);
     try {
       const res = await studentsAPI.bulkUpload(file);
-      setUploadResult(res.data);
+      setUploadResult(res);
       loadStudents();
     } catch (err) {
       setUploadResult({ error: err.message || 'Upload failed' });
@@ -259,32 +267,44 @@ const AdminDashboard = () => {
                     </tr>
                   ) : students.map((s) => (
                     <tr key={s.id}>
-                      <td className="cert-id-cell">{s.certificate_id}</td>
-                      <td>{s.student_name}</td>
-                      <td>{s.email}</td>
-                      <td>{s.domain}</td>
-                      <td>{s.internship_start_date}</td>
-                      <td>{s.internship_end_date}</td>
+                   <td className="cert-id-cell">{s.certificateId}</td>
+                   <td>{s.studentName}</td>
+                   <td>{s.email}</td>
+                   <td>{s.domain}</td>
+                   <td>{s.internshipStartDate}</td>
+                   <td>{s.internshipEndDate}</td>
+                   <td>
+                    <span className={`status-badge ${s.status}`}>{s.status}</span>
+                    </td>
                       <td>
-                        <span className={`status-badge ${s.status}`}>{s.status}</span>
-                      </td>
-                      <td>
-                        <div className="action-btns">
-                          <button className="btn btn-primary btn-sm" onClick={() => setShowCert(s)}>
-                            View Cert
-                          </button>
-                          <button
-                            className={`btn btn-sm ${s.status === 'active' ? 'btn-warning' : 'btn-success'}`}
-                            onClick={() => handleToggleStatus(s.id, s.status)}
-                          >
-                            {s.status === 'active' ? 'Revoke' : 'Activate'}
-                          </button>
-                          <button className="btn btn-danger btn-sm" onClick={() => handleDelete(s.id)}>
-                            Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
+                     <div className="action-btns">
+
+                    <button
+                    className="btn btn-primary btn-sm"
+                    onClick={() => setShowCert(s)}
+                    >
+                     View Cert
+                  </button>
+
+                    <button
+        className={`btn btn-sm ${
+          s.status === "active" ? "btn-warning" : "btn-success"
+               }`}
+                onClick={() => handleToggleStatus(s.id, s.status)}
+                >
+                {s.status === "active" ? "Revoke" : "Activate"}
+                </button>
+
+                <button
+                 className="btn btn-danger btn-sm"
+                  onClick={() => handleDelete(s.id)}
+                 >
+                 Delete
+                 </button>
+
+                 </div>
+                  </td>
+                 </tr>
                   ))}
                 </tbody>
               </table>
@@ -404,3 +424,12 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
+
+
+
+
+
+
+
+
+

@@ -160,3 +160,33 @@
   display: flex;
   gap: 12px;
 }
+
+.signature-name {
+  font-weight: 700;
+  font-size: 16px;
+  color: #1f3a5f;
+}
+
+.certificate {
+  width: 1100px;
+  padding: 40px;
+  background: #ffffff;
+
+  border: 6px solid #1f3a5f;   /* main border */
+  border-radius: 10px;
+
+  box-sizing: border-box;
+}
+
+.certificate-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.role-badge.admin {
+  background:#eef4ff;
+  color:#1f3a5f;
+  padding:4px 10px;
+  border-radius:12px;
+}
