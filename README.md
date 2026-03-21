@@ -1,25 +1,28 @@
-CertiVerify App – Frontend:
+CertVerify App (Frontend):
 
-CertVerify App is the frontend web application for the Certificate Verification System.
-It allows admins to create, manage, and verify internship certificates, and users to verify certificates using a certificate ID.
+CertVerify App is the React frontend for the Certificate Verification System.
+It allows administrators to manage certificates and users to verify certificates easily.
 
-The frontend communicates with the CertVerify API backend.
 
-Tech Stack:
+The system supports:
+
+Admin authentication
+Certificate generation
+Excel student upload
+Certificate verification
+Certificate PDF download
+Tech Stack
+
+
+Frontend built using:
 
 React
-
 React Router
-
 Context API
-
 HTML2Canvas
-
 jsPDF
-
+Axios
 CSS
-
-Axios / Fetch API
 
 Project Structure:
 
@@ -38,7 +41,6 @@ CERTI_VERIFY_APP
 │   │   ├── Navbar.jsx
 │   │   ├── Navbar.css
 │   │   ├── ProtectedRoute.jsx
-│   │   │
 │   │   └── utils
 │   │       └── studentStore.js
 │   │
@@ -61,43 +63,62 @@ CERTI_VERIFY_APP
 │   │   └── api.js
 │   │
 │   ├── App.jsx
-│   ├── App.css
-│   ├── index.js
-│   │
-│   └── .env
+│   └── index.js
 │
+├── .env
 ├── package.json
 └── README.md
 
 Features:
+
 Admin Features
-
-Admin login & signup
-
-Create certificates manually
-
-Upload certificates using Excel
-
-Revoke or activate certificates
-
+Admin login / signup
+Upload student data using Excel
+Add student manually
+Activate / revoke certificates
 Delete certificates
-
-View all certificate records
-
-Certificate Features:
-
-Auto-generated Certificate ID
-
-Certificate verification by ID
-
+View certificates
+User Features
+Verify certificate using certificate ID
+View certificate
 Download certificate as PDF
+Environment Variables
 
-Certificate preview UI
+Create a .env file in the root of the frontend project.
 
-Security:
+Example:
 
-Protected admin routes
+REACT_APP_API_URL=http://localhost:5002/api
 
-Authentication using Context API
+This connects the frontend to the backend API.
 
-Secure API communication
+How to Run the Project
+1️. Install Node.js
+
+Download and install Node.js:
+
+https://nodejs.org
+
+Check installation:
+
+node -v
+npm -v
+
+2️. Install Dependencies:
+
+Go to your frontend folder:
+
+cd CERTI_VERIFY_APP
+
+Install packages:
+
+npm install
+3️. Start the Frontend Server
+
+Run:
+
+npm start
+
+The app will start at:
+
+http://localhost:3000
